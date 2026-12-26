@@ -1,63 +1,43 @@
-Telecom X — Predição de Churn (Parte 2: Machine Learning)
+# Previsão de churn, Telecom X (Parte 2)
 
-Objetivo: Desenvolver um motor preditivo de alta precisão para identificar clientes em risco de evasão e propor estratégias de retenção baseadas em evidências matemáticas.
-🎯 Proposta do Projeto
+Modelo que aponta quais clientes de uma operadora têm maior risco de cancelar. Projeto do programa Oracle Next Education (ONE), em parceria com a Alura. A empresa é fictícia.
 
-Após a análise exploratória (Parte 1), esta etapa foca na construção, treinamento e explicabilidade de modelos de Inteligência Artificial. O foco central não é apenas a acurácia, mas o Recall, garantindo que o maior número possível de clientes em risco seja identificado antes de abandonarem a companhia.
-🛠️ Tecnologias e Ferramentas
+## Resultado
 
-    Linguagem: Python 3.x
+Ao ordenar os clientes pelo risco previsto, **71,2% dos que estão no grupo de maior risco (10% da base de teste) saíram de fato**. Na base toda, a evasão é de 25,7%.
 
-    Ambiente: Google Colab / Linux Mint 
+![Evasão real por grupo de risco](04_Ganhos_Decil.png)
 
-    Bibliotecas: * Scikit-Learn: Modelagem e métricas.
+| Métrica (base de teste) | Random Forest | Regressão logística |
+| --- | --- | --- |
+| Recall | **72,46%** | 63,90% |
+| Precisão | 53,45% | 55,58% |
+| F1 | 0,6152 | 0,5945 |
+| Acurácia | 76,69% | 77,58% |
 
-        Imbalanced-Learn: Balanceamento via SMOTE.
+Escolhi o Random Forest pelo recall: ele encontrou 32 clientes a mais entre os que saíram. O custo é a precisão, porque quase metade dos alertas é de clientes que ficariam. Os valores podem variar um pouco conforme a versão das bibliotecas.
 
-        Pandas & Numpy: Manipulação matricial.
+## O que a análise mostra
 
-        Seaborn & Matplotlib: Storytelling de dados.
+- Contrato mês a mês tem 41,3% de evasão, contra 2,8% no contrato de dois anos.
+- Pagamento por cheque eletrônico tem 43,8%, contra 14,8% no cartão automático.
 
-🧬 O Pipeline de Dados
+São associações observadas nos dados, não prova de causa.
 
-O código foi estruturado de forma modular para garantir futuras manutenções e escalabilidade:
+## Como foi feito
 
-    Ingestão e Validação: Download automatizado e verificação de integridade da base.
+1. Leitura da base tratada na [Parte 1](https://github.com/86HenriqueSilva/Challenge-Telecom-_X)
+2. One-hot encoding das categorias
+3. Separação de 20% para teste, com a mesma proporção de evasão
+4. Balanceamento com SMOTE, só no treino
+5. Comparação dos modelos e leitura dos coeficientes
 
-    Pré-processamento: Remoção de ruído (IDs) e aplicação de One-Hot Encoding.
+**Tecnologias:** Python, Pandas, Scikit-learn, Imbalanced-learn, Seaborn, Matplotlib
 
-    Balanceamento Sintético (SMOTE): Geração de dados da classe minoritária para equilibrar o aprendizado do modelo.
+## Como executar
 
-    Treinamento: Comparação entre Random Forest (Não-linear) e Regressão Logística (Linear).
+Abra `Challenge_Telecon_x_2_.ipynb` no Google Colab e execute as células em ordem. A base é baixada pelo próprio notebook. Se o download falhar, envie o arquivo `TelecomX_Data_Final_Ajustado.csv` deste repositório com o nome `TelecomX_Final_Limpo_v2.csv`.
 
-    Explicabilidade (XAI): Mapeamento de coeficientes e importância de variáveis.
+## Autor
 
-📊 Resultados e Performance
-
-Comparamos os modelos para encontrar o equilíbrio entre precisão e sensibilidade:
-Métrica	Random Forest	Regressão Logística
-Acurácia	76.69%	77.58%
-Recall (Sensibilidade)	72.46%	63.90%
-F1-Score	0.6121	0.5840
-
-    Veredito: O Random Forest foi selecionado como o modelo oficial de produção. Ele apresentou uma capacidade superior de "farejar" os cancelamentos reais, salvando 32 clientes a mais que o modelo linear na base de prova.
-
-💡 Insights Estratégicos (Impacto no ROI)
-
-A análise dos coeficientes e decis revelou o caminho para a retenção:
-
-    Risco Crítico: Clientes com contratos "Mês a Mês" e faturas acima de R$ 80,00 têm probabilidade de evasão 3x superior à média.
-
-    Âncoras de Retenção: Serviços de Segurança Online e Suporte Técnico reduzem drasticamente o Churn, independentemente do preço.
-
-    Poder da IA: Ao focar nos 10% de clientes de maior risco apontados pelo modelo, a taxa de acerto do Call Center sobe para 71.2%.
-
-🚀 Como Executar
-
-    Clone o repositório.
-
-    Certifique-se de ter o arquivo TelecomX_Final_Limpo_v2.csv ou utilize o link automatizado no código.
-
-    Execute o notebook TelecomX_ML_Parte2.ipynb.
-
-    Verifique os gráficos exportados na pasta /outputs_ml.
+Henrique Silva | [LinkedIn](https://www.linkedin.com/in/henriquesilvatech/)
